@@ -1,31 +1,51 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
+  // VERIFICAR CONFIGURAÇÃO
   if (typeof CONFIG === "undefined") {
     console.error("Arquivo config.js não encontrado.");
     return;
   }
 
-  // Informações da empresa
-  const empresa = CONFIG.empresa;
-  const whatsapp = CONFIG.whatsapp;
+  const obter = (id) => document.getElementById(id);
 
-  document.getElementById("empresa").textContent = empresa;
-  document.getElementById("rodape").textContent =
-    `${empresa} © ${new Date().getFullYear()}`;
+  const numeroWhatsApp = String(CONFIG.whatsapp || "")
+    .replace(/\D/g, "");
 
-  // Aplicar cores personalizadas
+  const criarLinkWhatsApp = (mensagem) => {
+    return `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+  };
+
+  // IDENTIDADE DA EMPRESA
+  document.title = `Site Essencial | ${CONFIG.empresa}`;
+
+  obter("empresa").textContent = CONFIG.empresa;
+  obter("empresa-rodape").textContent = CONFIG.empresa;
+
+  obter("rodape").textContent =
+    `${CONFIG.empresa} © ${new Date().getFullYear()}`;
+
+  obter("rodape-descricao").textContent = CONFIG.rodape;
+
+  // CORES
   const root = document.documentElement;
 
   root.style.setProperty("--cor-principal", CONFIG.cores.principal);
   root.style.setProperty("--cor-secundaria", CONFIG.cores.secundaria);
   root.style.setProperty("--cor-destaque", CONFIG.cores.destaque);
 
-  // Criar serviços automaticamente
-  const lista = document.getElementById("lista-servicos");
+  // APRESENTAÇÃO PRINCIPAL
+  obter("hero-tag").textContent = CONFIG.apresentacao.etiqueta;
+  obter("hero-titulo").textContent = CONFIG.apresentacao.titulo;
+  obter("hero-descricao").textContent = CONFIG.apresentacao.descricao;
 
-  CONFIG.servicos.forEach((servico) => {
+  // SERVIÇOS
+  const listaServicos = obter("lista-servicos");
+
+  (CONFIG.servicos || []).slice(0, 6).forEach((servico) => {
+
     const card = document.createElement("article");
-    card.className = "servico";
+    card.className = "card-servico";
 
     const titulo = document.createElement("h3");
     titulo.textContent = servico.nome;
@@ -36,27 +56,83 @@ document.addEventListener("DOMContentLoaded", () => {
     const botao = document.createElement("a");
     botao.className = "botao";
     botao.textContent = "Solicitar informações";
-
-    const mensagem = `Olá! Gostaria de saber mais sobre: ${servico.nome}.`;
-
-    botao.href =
-      `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`;
+    botao.href = criarLinkWhatsApp(
+      `Olá! Gostaria de saber mais sobre: ${servico.nome}.`
+    );
 
     botao.target = "_blank";
     botao.rel = "noopener noreferrer";
 
     card.append(titulo, descricao, botao);
-    lista.appendChild(card);
+    listaServicos.appendChild(card);
   });
 
-  // Botão principal de WhatsApp
-  const botaoWhatsApp = document.getElementById("whatsapp");
+  // DIFERENCIAIS
+  const listaDiferenciais = obter("lista-diferenciais");
 
-  botaoWhatsApp.href =
-    `https://wa.me/${whatsapp}?text=${encodeURIComponent(
-      `Olá! Gostaria de conhecer melhor os serviços da ${empresa}.`
-    )}`;
+  (CONFIG.diferenciais || []).slice(0, 4).forEach((item) => {
 
-  botaoWhatsApp.target = "_blank";
-  botaoWhatsApp.rel = "noopener noreferrer";
+    const card = document.createElement("article");
+    card.className = "card-diferencial";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = item.nome;
+
+    const descricao = document.createElement("p");
+    descricao.textContent = item.descricao;
+
+    card.append(titulo, descricao);
+    listaDiferenciais.appendChild(card);
+  });
+
+  // SOBRE A EMPRESA
+  obter("sobre-descricao").textContent = CONFIG.sobre;
+
+  // INFORMAÇÕES DE CONTATO
+  obter("endereco").textContent = CONFIG.contato.endereco;
+  obter("horarios").textContent = CONFIG.contato.horarios;
+
+  const linkContato = obter("contato-whatsapp");
+
+  linkContato.href = criarLinkWhatsApp(
+    `Olá! Gostaria de conhecer melhor os serviços da ${CONFIG.empresa}.`
+  );
+
+  linkContato.target = "_blank";
+  linkContato.rel = "noopener noreferrer";
+
+  // FORMULÁRIO DE CONTATO
+  const formulario = obter("form-contato");
+
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const nome = obter("nome").value.trim();
+    const assunto = obter("assunto").value.trim();
+    const mensagem = obter("mensagem").value.trim();
+
+    if (!nome || !assunto || !mensagem) {
+      alert("Preencha todos os campos antes de continuar.");
+      return;
+    }
+
+    const texto =
+      `Olá! Meu nome é ${nome}.\n\n` +
+      `Assunto: ${assunto}\n\n` +
+      `Mensagem: ${mensagem}`;
+
+    window.open(
+      criarLinkWhatsApp(texto),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  });
+
+  // ALERTA PARA CONFIGURAÇÃO INCOMPLETA
+  if (!/^\d{12,13}$/.test(numeroWhatsApp)) {
+    console.warn(
+      "Confira o número do WhatsApp no arquivo config.js."
+    );
+  }
+
 });
