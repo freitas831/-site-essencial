@@ -5,7 +5,7 @@ const CONFIG = {
   empresa: "Sua Empresa",
 
   // WhatsApp com código do país e DDD.
-  // Exemplo de formato: 5591999999999
+  // Exemplo: 5591999999999
   whatsapp: "5591999999999",
 
   // APRESENTAÇÃO PRINCIPAL
@@ -22,7 +22,7 @@ const CONFIG = {
     destaque: "#B69A65"
   },
 
-  // SERVIÇOS: máximo de 6
+  // SERVIÇOS: adicione quantos itens forem necessários
   servicos: [
     {
       nome: "Serviço 1",
@@ -38,7 +38,7 @@ const CONFIG = {
     }
   ],
 
-  // DIFERENCIAIS: máximo de 4
+  // DIFERENCIAIS: adicione quantos itens forem necessários
   diferenciais: [
     {
       nome: "Qualidade",
