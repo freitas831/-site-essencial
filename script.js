@@ -39,10 +39,11 @@ document.addEventListener("DOMContentLoaded", () => {
   obter("hero-titulo").textContent = CONFIG.apresentacao.titulo;
   obter("hero-descricao").textContent = CONFIG.apresentacao.descricao;
 
-  // SERVIÇOS
+  // SERVIÇOS - QUANTIDADE FLEXÍVEL
   const listaServicos = obter("lista-servicos");
+  listaServicos.innerHTML = "";
 
-  (CONFIG.servicos || []).slice(0, 6).forEach((servico) => {
+  (Array.isArray(CONFIG.servicos) ? CONFIG.servicos : []).forEach((servico) => {
 
     const card = document.createElement("article");
     card.className = "card-servico";
@@ -67,10 +68,11 @@ document.addEventListener("DOMContentLoaded", () => {
     listaServicos.appendChild(card);
   });
 
-  // DIFERENCIAIS
+  // DIFERENCIAIS - QUANTIDADE FLEXÍVEL
   const listaDiferenciais = obter("lista-diferenciais");
+  listaDiferenciais.innerHTML = "";
 
-  (CONFIG.diferenciais || []).slice(0, 4).forEach((item) => {
+  (Array.isArray(CONFIG.diferenciais) ? CONFIG.diferenciais : []).forEach((item) => {
 
     const card = document.createElement("article");
     card.className = "card-diferencial";
