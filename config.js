@@ -22,23 +22,43 @@ const CONFIG = {
     destaque: "#B69A65"
   },
 
-  // SERVIÇOS: adicione quantos itens forem necessários
+  // SERVIÇOS: QUANTIDADE FLEXÍVEL
   servicos: [
     {
-      nome: "Serviço 1",
-      descricao: "Descreva aqui o primeiro serviço."
+      nome: "Corte masculino",
+      descricao: "Cortes tradicionais e modernos."
     },
     {
-      nome: "Serviço 2",
-      descricao: "Descreva aqui o segundo serviço."
+      nome: "Barba",
+      descricao: "Modelagem e acabamento da barba."
     },
     {
-      nome: "Serviço 3",
-      descricao: "Descreva aqui o terceiro serviço."
+      nome: "Sobrancelha",
+      descricao: "Design e alinhamento."
+    },
+    {
+      nome: "Hidratação",
+      descricao: "Tratamento e hidratação capilar."
+    },
+    {
+      nome: "Pintura",
+      descricao: "Coloração e renovação do visual."
+    },
+    {
+      nome: "Luzes",
+      descricao: "Iluminação e personalização dos cabelos."
+    },
+    {
+      nome: "Pigmentação",
+      descricao: "Pigmentação para barba e cabelo."
+    },
+    {
+      nome: "Tratamento capilar",
+      descricao: "Cuidados especiais para os cabelos."
     }
   ],
 
-  // DIFERENCIAIS: adicione quantos itens forem necessários
+  // DIFERENCIAIS: QUANTIDADE FLEXÍVEL
   diferenciais: [
     {
       nome: "Qualidade",
