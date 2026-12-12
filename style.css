@@ -15,6 +15,8 @@
   --transicao: 0.25s ease;
 }
 
+/* CONFIGURAÇÕES GERAIS */
+
 * {
   margin: 0;
   padding: 0;
@@ -43,12 +45,35 @@ textarea {
   font: inherit;
 }
 
+/* ACESSIBILIDADE: FOCO */
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--cor-destaque);
   outline-offset: 3px;
+}
+
+/* ACESSIBILIDADE: PULAR PARA O CONTEÚDO */
+
+.pular-conteudo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--cor-destaque);
+  color: var(--cor-principal);
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform var(--transicao);
+}
+
+.pular-conteudo:focus {
+  transform: translateY(0);
 }
 
 /* CABEÇALHO */
@@ -401,7 +426,8 @@ textarea:focus-visible {
 
 .formulario input:focus,
 .formulario textarea:focus {
-  outline: none;
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
   border-color: var(--cor-destaque);
   box-shadow: 0 0 0 3px rgba(182, 154, 101, 0.15);
 }
@@ -476,6 +502,7 @@ textarea:focus-visible {
   .header {
     padding-left: 5%;
     padding-right: 5%;
+    flex-wrap: wrap;
   }
 
   .nav {
@@ -483,7 +510,7 @@ textarea:focus-visible {
   }
 
   .grade-diferenciais {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .sobre-conteudo {
@@ -595,8 +622,10 @@ textarea:focus-visible {
   *,
   *::before,
   *::after {
+    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transform: none !important;
   }
 }
