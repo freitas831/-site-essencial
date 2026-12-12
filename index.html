@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +20,7 @@
 
 <body>
 
+  <!-- ACESSIBILIDADE -->
   <a class="pular-conteudo" href="#conteudo">
     Pular para o conteúdo
   </a>
@@ -33,6 +35,7 @@
     <nav class="nav" aria-label="Navegação principal">
       <a href="#inicio">Início</a>
       <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
       <a href="#diferenciais">Diferenciais</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
@@ -91,8 +94,34 @@
 
     </section>
 
+    <!-- GALERIA DE IMAGENS -->
+    <section
+      class="secao secao-clara"
+      id="galeria"
+      aria-labelledby="galeria-titulo"
+    >
+
+      <div class="cabecalho-secao">
+
+        <span class="subtitulo">NOSSO TRABALHO</span>
+
+        <h2 id="galeria-titulo">Galeria de imagens</h2>
+
+        <p>
+          Conheça um pouco mais sobre nossa empresa e nossos trabalhos.
+        </p>
+
+      </div>
+
+      <div
+        class="grade-galeria"
+        id="lista-galeria"
+      ></div>
+
+    </section>
+
     <!-- DIFERENCIAIS -->
-    <section class="secao secao-clara" id="diferenciais">
+    <section class="secao" id="diferenciais">
 
       <div class="cabecalho-secao">
 
@@ -114,7 +143,7 @@
     </section>
 
     <!-- SOBRE -->
-    <section class="secao" id="sobre">
+    <section class="secao secao-clara" id="sobre">
 
       <div class="sobre-conteudo">
 
@@ -272,6 +301,7 @@
 
         <a href="#inicio">Início</a>
         <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
 
@@ -289,6 +319,7 @@
 
   </footer>
 
+  <!-- SCRIPTS -->
   <script src="config.js"></script>
   <script src="script.js"></script>
 
