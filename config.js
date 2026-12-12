@@ -4,7 +4,7 @@ const CONFIG = {
   // IDENTIDADE DA EMPRESA
   empresa: "Sua Empresa",
 
-  // WhatsApp com código do país e DDD.
+  // WHATSAPP COM CÓDIGO DO PAÍS E DDD
   // Exemplo: 5591999999999
   whatsapp: "5591999999999",
 
@@ -77,6 +77,18 @@ const CONFIG = {
       descricao: "Buscamos oferecer uma experiência simples e agradável."
     }
   ],
+
+  // GALERIA DE IMAGENS
+  // Adicione as imagens recebidas do cliente na pasta "imagens".
+  // Informe o caminho, o texto alternativo e uma legenda.
+  // Exemplo:
+  // {
+  //   arquivo: "imagens/foto-1.webp",
+  //   alt: "Ambiente interno da empresa",
+  //   legenda: "Nosso espaço"
+  // }
+
+  galeria: [],
 
   // SOBRE A EMPRESA
   sobre: "Trabalhamos com dedicação, qualidade e compromisso para atender você. Nossa missão é oferecer um atendimento responsável e soluções que atendam às necessidades dos nossos clientes.",
