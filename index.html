@@ -4,7 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Conheça nossa empresa, nossos serviços e entre em contato.">
+
+  <meta
+    name="description"
+    content="Conheça nossa empresa, nossos serviços e entre em contato."
+  >
+
   <meta name="theme-color" content="#142337">
 
   <title>Site Essencial | Sua Empresa</title>
@@ -14,11 +19,18 @@
 
 <body>
 
+  <a class="pular-conteudo" href="#conteudo">
+    Pular para o conteúdo
+  </a>
+
   <!-- CABEÇALHO -->
   <header class="header">
-    <a href="#inicio" class="logo" id="empresa">SUA EMPRESA</a>
 
-    <nav class="nav">
+    <a href="#inicio" class="logo" id="empresa">
+      SUA EMPRESA
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
       <a href="#inicio">Início</a>
       <a href="#servicos">Serviços</a>
       <a href="#diferenciais">Diferenciais</a>
@@ -29,16 +41,23 @@
     <a href="#contato" class="botao botao-pequeno">
       Fale conosco
     </a>
+
   </header>
 
-  <main>
+  <main id="conteudo">
 
     <!-- APRESENTAÇÃO PRINCIPAL -->
     <section class="hero" id="inicio">
-      <div class="hero-conteudo">
-        <span class="tag" id="hero-tag">SEJA BEM-VINDO</span>
 
-        <h1 id="hero-titulo">Qualidade e confiança para você</h1>
+      <div class="hero-conteudo">
+
+        <span class="tag" id="hero-tag">
+          SEJA BEM-VINDO
+        </span>
+
+        <h1 id="hero-titulo">
+          Qualidade e confiança para você
+        </h1>
 
         <p id="hero-descricao">
           Conheça nossos serviços e descubra como podemos ajudar.
@@ -47,91 +66,154 @@
         <a href="#servicos" class="botao">
           Conheça nossos serviços
         </a>
+
       </div>
+
     </section>
 
     <!-- SERVIÇOS -->
     <section class="secao" id="servicos">
+
       <div class="cabecalho-secao">
+
         <span class="subtitulo">O QUE FAZEMOS</span>
+
         <h2>Nossos serviços</h2>
+
         <p>Conheça os serviços que oferecemos.</p>
+
       </div>
 
-      <div class="grade-servicos" id="lista-servicos"></div>
+      <div
+        class="grade-servicos"
+        id="lista-servicos"
+      ></div>
+
     </section>
 
     <!-- DIFERENCIAIS -->
     <section class="secao secao-clara" id="diferenciais">
+
       <div class="cabecalho-secao">
+
         <span class="subtitulo">NOSSO COMPROMISSO</span>
+
         <h2>Por que escolher nossa empresa?</h2>
-        <p>Conheça alguns motivos para confiar em nosso trabalho.</p>
+
+        <p>
+          Conheça alguns motivos para confiar em nosso trabalho.
+        </p>
+
       </div>
 
-      <div class="grade-diferenciais" id="lista-diferenciais"></div>
+      <div
+        class="grade-diferenciais"
+        id="lista-diferenciais"
+      ></div>
+
     </section>
 
     <!-- SOBRE -->
     <section class="secao" id="sobre">
+
       <div class="sobre-conteudo">
+
         <div>
+
           <span class="subtitulo">QUEM SOMOS</span>
+
           <h2>Sobre nossa empresa</h2>
+
         </div>
 
         <div class="sobre-texto">
+
           <p id="sobre-descricao">
             Trabalhamos com dedicação, qualidade e compromisso
             para atender você.
           </p>
+
         </div>
+
       </div>
+
     </section>
 
     <!-- CONTATO -->
     <section class="secao secao-contato" id="contato">
+
       <div class="cabecalho-secao">
+
         <span class="subtitulo">FALE CONOSCO</span>
+
         <h2>Como podemos ajudar?</h2>
-        <p>Preencha os dados abaixo e continue seu atendimento pelo WhatsApp.</p>
+
+        <p>
+          Preencha os dados abaixo e continue seu atendimento pelo WhatsApp.
+        </p>
+
       </div>
 
       <div class="contato-layout">
 
         <div class="contato-informacoes">
+
           <h3>Entre em contato</h3>
+
           <p>Será um prazer atender você.</p>
 
           <div class="informacao">
+
             <strong>WhatsApp</strong>
-            <a id="contato-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+
+            <a
+              id="contato-whatsapp"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Fale conosco
             </a>
+
           </div>
 
           <div class="informacao">
+
             <strong>Endereço</strong>
-            <p id="endereco">Endereço da empresa</p>
+
+            <p id="endereco">
+              Endereço da empresa
+            </p>
+
           </div>
 
           <div class="informacao">
+
             <strong>Horário de funcionamento</strong>
-            <p id="horarios">Consulte nossos horários.</p>
+
+            <p id="horarios">
+              Consulte nossos horários.
+            </p>
+
           </div>
+
         </div>
 
         <form class="formulario" id="form-contato">
+
           <label for="nome">Seu nome</label>
+
           <input
             type="text"
             id="nome"
             name="nome"
             placeholder="Digite seu nome"
+            autocomplete="name"
             required
           >
 
           <label for="assunto">Assunto</label>
+
           <input
             type="text"
             id="assunto"
@@ -141,6 +223,7 @@
           >
 
           <label for="mensagem">Sua mensagem</label>
+
           <textarea
             id="mensagem"
             name="mensagem"
@@ -149,41 +232,61 @@
             required
           ></textarea>
 
-          <button type="submit" class="botao botao-formulario">
+          <button
+            type="submit"
+            class="botao botao-formulario"
+          >
             Enviar pelo WhatsApp
           </button>
 
           <p class="aviso-formulario">
             Ao continuar, você será direcionado ao WhatsApp.
           </p>
+
         </form>
 
       </div>
+
     </section>
 
   </main>
 
   <!-- RODAPÉ -->
   <footer class="footer">
+
     <div class="footer-conteudo">
+
       <div>
-        <strong id="empresa-rodape">SUA EMPRESA</strong>
+
+        <strong id="empresa-rodape">
+          SUA EMPRESA
+        </strong>
+
         <p id="rodape-descricao">
           Qualidade e compromisso em cada atendimento.
         </p>
+
       </div>
 
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Navegação do rodapé">
+
         <a href="#inicio">Início</a>
         <a href="#servicos">Serviços</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
-      </div>
+
+      </nav>
+
     </div>
 
     <div class="footer-final">
-      <p id="rodape">Sua Empresa © 2026</p>
+
+      <p id="rodape">
+        Sua Empresa © 2026
+      </p>
+
     </div>
+
   </footer>
 
   <script src="config.js"></script>
