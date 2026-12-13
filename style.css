@@ -15,7 +15,9 @@
   --transicao: 0.25s ease;
 }
 
-/* CONFIGURAÇÕES GERAIS */
+/* =================================
+   1. CONFIGURAÇÕES GERAIS
+================================= */
 
 * {
   margin: 0;
@@ -45,7 +47,15 @@ textarea {
   font: inherit;
 }
 
-/* ACESSIBILIDADE: FOCO */
+/* Respeitar elementos ocultos pelo HTML ou JavaScript */
+
+[hidden] {
+  display: none !important;
+}
+
+/* =================================
+   2. ACESSIBILIDADE
+================================= */
 
 a:focus-visible,
 button:focus-visible,
@@ -55,7 +65,7 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-/* ACESSIBILIDADE: PULAR PARA O CONTEÚDO */
+/* Pular para o conteúdo */
 
 .pular-conteudo {
   position: absolute;
@@ -76,7 +86,9 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
-/* CABEÇALHO */
+/* =================================
+   3. CABEÇALHO
+================================= */
 
 .header {
   width: 100%;
@@ -119,7 +131,9 @@ textarea:focus-visible {
   color: var(--cor-destaque);
 }
 
-/* BOTÕES */
+/* =================================
+   4. BOTÕES
+================================= */
 
 .botao {
   display: inline-block;
@@ -153,7 +167,9 @@ textarea:focus-visible {
   font-size: 12px;
 }
 
-/* APRESENTAÇÃO */
+/* =================================
+   5. APRESENTAÇÃO PRINCIPAL
+================================= */
 
 .hero {
   min-height: 420px;
@@ -196,7 +212,9 @@ textarea:focus-visible {
   margin-bottom: 25px;
 }
 
-/* SEÇÕES */
+/* =================================
+   6. SEÇÕES
+================================= */
 
 .secao {
   padding: 72px 8%;
@@ -226,7 +244,9 @@ textarea:focus-visible {
   background: var(--fundo);
 }
 
-/* SERVIÇOS */
+/* =================================
+   7. SERVIÇOS
+================================= */
 
 .grade-servicos {
   display: grid;
@@ -274,7 +294,53 @@ textarea:focus-visible {
   padding: 10px 15px;
 }
 
-/* DIFERENCIAIS */
+/* =================================
+   8. GALERIA DE IMAGENS
+================================= */
+
+.grade-galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.card-galeria {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-suave);
+  transition:
+    transform var(--transicao),
+    box-shadow var(--transicao);
+}
+
+.card-galeria:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-card);
+}
+
+.imagem-galeria {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--fundo);
+}
+
+.card-galeria figcaption {
+  padding: 13px 15px;
+  color: var(--cor-principal);
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* =================================
+   9. DIFERENCIAIS
+================================= */
 
 .grade-diferenciais {
   display: grid;
@@ -313,7 +379,9 @@ textarea:focus-visible {
   font-size: 12px;
 }
 
-/* SOBRE */
+/* =================================
+   10. SOBRE A EMPRESA
+================================= */
 
 .sobre-conteudo {
   display: grid;
@@ -335,7 +403,9 @@ textarea:focus-visible {
   line-height: 1.8;
 }
 
-/* CONTATO */
+/* =================================
+   11. CONTATO
+================================= */
 
 .secao-contato {
   background: var(--fundo);
@@ -394,7 +464,9 @@ textarea:focus-visible {
   text-decoration: underline;
 }
 
-/* FORMULÁRIO */
+/* =================================
+   12. FORMULÁRIO
+================================= */
 
 .formulario {
   display: flex;
@@ -453,7 +525,9 @@ textarea:focus-visible {
   text-align: center;
 }
 
-/* RODAPÉ */
+/* =================================
+   13. RODAPÉ
+================================= */
 
 .footer {
   background: var(--cor-principal);
@@ -496,9 +570,12 @@ textarea:focus-visible {
   font-size: 11px;
 }
 
-/* TABLETS */
+/* =================================
+   14. TABLETS
+================================= */
 
 @media (max-width: 900px) {
+
   .header {
     padding-left: 5%;
     padding-right: 5%;
@@ -513,6 +590,10 @@ textarea:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .grade-galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sobre-conteudo {
     gap: 25px;
   }
@@ -523,9 +604,12 @@ textarea:focus-visible {
   }
 }
 
-/* CELULARES */
+/* =================================
+   15. CELULARES
+================================= */
 
 @media (max-width: 650px) {
+
   html {
     scroll-padding-top: 15px;
   }
@@ -572,6 +656,7 @@ textarea:focus-visible {
 
   .grade-servicos,
   .grade-diferenciais,
+  .grade-galeria,
   .contato-layout,
   .sobre-conteudo {
     grid-template-columns: 1fr;
@@ -580,6 +665,11 @@ textarea:focus-visible {
   .grade-servicos,
   .grade-diferenciais {
     gap: 14px;
+    margin-top: 27px;
+  }
+
+  .grade-galeria {
+    gap: 15px;
     margin-top: 27px;
   }
 
@@ -612,9 +702,12 @@ textarea:focus-visible {
   }
 }
 
-/* ACESSIBILIDADE: REDUZIR MOVIMENTO */
+/* =================================
+   16. ACESSIBILIDADE: REDUZIR MOVIMENTO
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }
