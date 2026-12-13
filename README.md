@@ -76,7 +76,7 @@ Cada imagem pode possuir:
 - Texto alternativo ("alt").
 - Legenda opcional.
 
-Exemplo de cadastro:
+Exemplo de cadastro
 
 galeria: [
   {
