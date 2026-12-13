@@ -199,7 +199,119 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =================================
-     7. DIFERENCIAIS
+     7. GALERIA DE IMAGENS
+  ================================= */
+
+  const listaGaleria = obter("lista-galeria");
+  const secaoGaleria = obter("galeria");
+
+  if (listaGaleria && secaoGaleria) {
+
+    listaGaleria.replaceChildren();
+
+    // Oculta a galeria inicialmente.
+    secaoGaleria.hidden = true;
+
+    const imagens = Array.isArray(CONFIG.galeria)
+      ? CONFIG.galeria
+      : [];
+
+    const fragmentoGaleria =
+      document.createDocumentFragment();
+
+    imagens.forEach((item) => {
+
+      if (!item || typeof item !== "object") {
+        return;
+      }
+
+      const arquivo = textoSeguro(item.arquivo);
+
+      if (!arquivo) {
+        console.warn("Uma imagem sem caminho foi ignorada.");
+        return;
+      }
+
+      let enderecoImagem;
+
+      try {
+        enderecoImagem = new URL(
+          arquivo,
+          document.baseURI
+        );
+
+        if (
+          enderecoImagem.protocol !== "http:" &&
+          enderecoImagem.protocol !== "https:"
+        ) {
+          console.warn("Formato de endereço de imagem inválido.");
+          return;
+        }
+
+      } catch (erro) {
+        console.warn("Caminho de imagem inválido:", arquivo);
+        return;
+      }
+
+      const figura = document.createElement("figure");
+      figura.className = "card-galeria";
+
+      const imagem = document.createElement("img");
+
+      imagem.className = "imagem-galeria";
+      imagem.src = enderecoImagem.href;
+      imagem.alt = textoSeguro(
+        item.alt,
+        "Imagem da empresa"
+      );
+
+      imagem.loading = "lazy";
+      imagem.decoding = "async";
+
+      // Remove o cartão caso a imagem não seja encontrada.
+      imagem.addEventListener("error", () => {
+        console.warn(
+          "Não foi possível carregar a imagem:",
+          arquivo
+        );
+
+        figura.remove();
+
+        if (listaGaleria.children.length === 0) {
+          secaoGaleria.hidden = true;
+        }
+      });
+
+      figura.appendChild(imagem);
+
+      const legenda = textoSeguro(item.legenda);
+
+      if (legenda) {
+        const textoLegenda = document.createElement("figcaption");
+
+        textoLegenda.textContent = legenda;
+
+        figura.appendChild(textoLegenda);
+      }
+
+      fragmentoGaleria.appendChild(figura);
+    });
+
+    listaGaleria.appendChild(fragmentoGaleria);
+
+    // Exibe a seção somente quando existem imagens cadastradas.
+    if (listaGaleria.children.length > 0) {
+      secaoGaleria.hidden = false;
+    }
+
+  } else {
+    console.warn(
+      "Elementos da galeria não encontrados no HTML."
+    );
+  }
+
+  /* =================================
+     8. DIFERENCIAIS
   ================================= */
 
   const listaDiferenciais = obter("lista-diferenciais");
@@ -249,13 +361,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =================================
-     8. SOBRE A EMPRESA
+     9. SOBRE A EMPRESA
   ================================= */
 
   definirTexto("sobre-descricao", CONFIG.sobre);
 
   /* =================================
-     9. INFORMAÇÕES DE CONTATO
+     10. INFORMAÇÕES DE CONTATO
   ================================= */
 
   const contato = CONFIG.contato || {};
@@ -269,7 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   /* =================================
-     10. FORMULÁRIO DE CONTATO
+     11. FORMULÁRIO DE CONTATO
   ================================= */
 
   const formulario = obter("form-contato");
@@ -338,7 +450,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =================================
-     11. VERIFICAÇÃO FINAL
+     12. VERIFICAÇÃO FINAL
   ================================= */
 
   if (!whatsappValido) {
