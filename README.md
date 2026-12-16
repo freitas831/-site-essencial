@@ -1,26 +1,26 @@
 Site Essencial
 
-Modelo mestre de sites reutilizáveis
+Modelo mestre de sites institucionais reutilizáveis
 
-O Site Essencial é um modelo de site institucional desenvolvido para pequenos negócios que desejam apresentar seus serviços, divulgar informações comerciais e facilitar o contato com clientes pela internet.
+O Site Essencial é um modelo de site institucional de página única, desenvolvido para pequenos negócios que desejam apresentar sua empresa, divulgar serviços e facilitar o contato com clientes pela internet.
 
-O projeto utiliza HTML, CSS e JavaScript, com estrutura reutilizável e personalização por meio de arquivos de configuração.
+O projeto utiliza HTML, CSS e JavaScript, com estrutura reutilizável e personalização centralizada no arquivo "config.js".
 
 ---
 
 1. Objetivo do projeto
 
-Desenvolver sites institucionais de uma página, com visual profissional, navegação simples, responsividade e contato direto pelo WhatsApp.
+Criar sites institucionais com visual profissional, navegação simples, layout responsivo e contato direto pelo WhatsApp.
 
-O modelo foi pensado para ser reutilizado em diferentes segmentos comerciais, permitindo adaptar textos, cores, serviços, informações e imagens de acordo com cada empresa.
+O modelo foi desenvolvido para ser adaptado a diferentes segmentos comerciais. A estrutura principal é mantida, enquanto as informações, os serviços, as cores e as imagens são personalizados conforme cada empresa.
 
 2. Tecnologias utilizadas
 
-- HTML5: estrutura e conteúdo das páginas.
-- CSS3: aparência visual, layout e responsividade.
-- JavaScript: personalização dinâmica e funcionalidades.
+- HTML5: estrutura e organização do conteúdo.
+- CSS3: aparência visual, cores, layout e adaptação para diferentes telas.
+- JavaScript: funcionalidades e preenchimento dinâmico das informações.
 
-Não é necessário utilizar banco de dados ou backend para o funcionamento do modelo.
+O modelo funciona sem banco de dados ou backend.
 
 3. Estrutura dos arquivos
 
@@ -33,48 +33,63 @@ site-essencial/
 ├── README.md
 │
 └── imagens/
-    └── imagens da empresa
+    └── imagens da empresa (opcional)
 
 Função de cada arquivo
 
-Arquivo| Função
-"index.html"| Estrutura principal do site.
+Arquivo ou pasta| Função
+"index.html"| Estrutura principal e seções do site.
 "style.css"| Estilos, cores, layout e responsividade.
-"script.js"| Funcionalidades e preenchimento dinâmico do conteúdo.
-"config.js"| Configurações e informações personalizáveis da empresa.
+"script.js"| Funcionalidades e exibição dinâmica das informações.
+"config.js"| Configurações e dados personalizáveis da empresa.
 "README.md"| Documentação geral do projeto.
-"imagens/"| Armazenamento das imagens utilizadas no site.
+"imagens/"| Armazenamento das imagens utilizadas na galeria, quando houver.
 
-4. Personalização
+4. Personalização do site
 
-A maior parte das informações específicas de cada empresa pode ser modificada pelo arquivo "config.js".
+A personalização das informações de cada empresa é realizada principalmente pelo arquivo "config.js".
 
-Entre os elementos personalizáveis estão:
+Não é necessário modificar a estrutura principal do HTML para trocar os dados previstos na configuração.
 
-- Nome e identidade da empresa.
+Informações personalizáveis
+
+- Nome da empresa.
 - Número de WhatsApp.
-- Apresentação principal.
-- Cores do site.
-- Lista de serviços.
-- Diferenciais comerciais.
-- Galeria de imagens.
+- Etiqueta, título e descrição da apresentação principal.
+- Cores principais, secundárias e de destaque.
+- Lista de serviços e respectivas descrições.
+- Lista de diferenciais e respectivas descrições.
+- Galeria opcional de imagens.
 - Texto da seção Sobre.
-- Endereço e horários de funcionamento.
-- Informações do rodapé.
+- Endereço.
+- Horários de funcionamento.
+- Texto do rodapé.
 
-A quantidade de serviços e diferenciais pode ser adaptada conforme a necessidade da empresa.
+Quantidade de serviços e diferenciais
+
+As listas de serviços e diferenciais podem ser adaptadas conforme a necessidade de cada empresa, adicionando ou removendo itens diretamente no "config.js".
+
+Número de WhatsApp
+
+O número deve ser informado com código do país, DDD e número, somente com algarismos.
+
+Exemplo:
+
+whatsapp: "5591999999999",
+
+O número acima é apenas ilustrativo e deve ser substituído pelo contato correto da empresa.
 
 5. Galeria de imagens
 
-O modelo possui uma galeria opcional para apresentar fotos da empresa, ambiente, produtos ou trabalhos realizados.
+O modelo possui uma galeria opcional para apresentar fotografias do estabelecimento, ambiente, produtos ou trabalhos realizados.
 
-As imagens devem ser colocadas na pasta "imagens/" e cadastradas no campo "galeria" do arquivo "config.js".
+Para utilizá-la:
 
-Cada imagem pode possuir:
-
-- Caminho do arquivo.
-- Texto alternativo ("alt").
-- Legenda opcional.
+1. Crie ou utilize a pasta "imagens/".
+2. Coloque nela os arquivos de imagem.
+3. Cadastre cada imagem no campo "galeria" do arquivo "config.js".
+4. Informe o caminho do arquivo e um texto alternativo.
+5. Adicione uma legenda, se desejar.
 
 Exemplo de cadastro
 
@@ -84,69 +99,87 @@ galeria: [
     alt: "Ambiente interno da empresa",
     legenda: "Nosso espaço"
   }
-]
+],
 
-A galeria fica oculta quando não existem imagens cadastradas ou disponíveis para exibição.
+Cada imagem pode conter:
 
-6. Funcionalidades
+- "arquivo": caminho da imagem.
+- "alt": descrição textual da imagem.
+- "legenda": texto opcional exibido junto à imagem.
+
+A galeria fica oculta quando não há imagens cadastradas ou disponíveis para exibição.
+
+6. Funcionalidades disponíveis
 
 O modelo inclui:
 
-- Layout responsivo para dispositivos móveis e computadores.
-- Navegação entre as seções.
-- Apresentação institucional.
-- Exibição de serviços.
-- Exibição de diferenciais.
-- Seção Sobre.
+- Cabeçalho com identificação da empresa.
+- Navegação entre as seções da página.
+- Apresentação principal da empresa.
+- Exibição dinâmica dos serviços.
+- Exibição dos diferenciais comerciais.
+- Seção institucional Sobre.
 - Galeria opcional de imagens.
-- Informações de contato.
+- Informações de contato e localização.
+- Exibição do endereço e dos horários de funcionamento.
 - Botões de contato pelo WhatsApp.
-- Formulário que prepara uma mensagem para envio pelo WhatsApp.
-- Endereço e horários de funcionamento.
-- Recursos básicos de acessibilidade.
+- Formulário de contato que prepara uma mensagem com os dados preenchidos e direciona o visitante ao WhatsApp.
+- Rodapé com informações da empresa.
+- Layout responsivo para celulares, tablets e computadores.
+
+Importante: o formulário não armazena informações em um banco de dados. Ele utiliza o WhatsApp para dar continuidade ao atendimento.
 
 7. Responsividade e acessibilidade
 
-O layout é adaptado para diferentes tamanhos de tela, buscando manter uma experiência de navegação adequada em celulares, tablets e computadores.
+O layout foi desenvolvido para se adaptar a diferentes tamanhos de tela, buscando manter uma navegação adequada em celulares, tablets e computadores.
 
-O projeto também utiliza recursos de acessibilidade, como:
+O projeto também utiliza recursos básicos de acessibilidade, incluindo:
 
 - Estrutura semântica HTML.
-- Navegação identificada por regiões.
+- Identificação da navegação principal.
 - Link para pular diretamente ao conteúdo.
-- Textos alternativos nas imagens.
-- Indicadores de foco para navegação por teclado.
-- Respeito à preferência por redução de movimento.
+- Textos alternativos para imagens.
+- Indicadores visuais de foco.
+- Suporte à navegação por teclado.
+- Respeito à preferência do usuário por redução de movimento.
 
-8. Testes e verificação
+8. Testes antes da publicação
 
-Antes de publicar o site, recomenda-se verificar:
+Antes de disponibilizar o site ao público, recomenda-se verificar:
 
-- Exibição correta das informações da empresa.
-- Funcionamento dos links de navegação.
-- Funcionamento dos botões do WhatsApp.
-- Envio correto dos dados do formulário para a mensagem.
-- Exibição dos serviços e diferenciais.
-- Funcionamento da galeria com e sem imagens.
-- Carregamento correto das imagens.
-- Aparência em diferentes tamanhos de tela.
-- Funcionamento dos recursos de acessibilidade.
+- Se o nome e as informações da empresa aparecem corretamente.
+- Se o número de WhatsApp está correto.
+- Se os botões de contato direcionam ao número desejado.
+- Se o formulário prepara a mensagem corretamente.
+- Se os serviços e diferenciais são exibidos.
+- Se a galeria funciona com imagens cadastradas.
+- Se a galeria permanece oculta quando não há imagens.
+- Se os arquivos de imagem carregam corretamente.
+- Se os links de navegação levam às seções correspondentes.
+- Se o site apresenta corretamente em celulares e computadores.
+- Se os recursos básicos de acessibilidade continuam funcionando.
 
-9. Publicação
+9. Publicação e hospedagem
 
-O projeto pode ser publicado em serviços de hospedagem compatíveis com arquivos estáticos.
+O projeto pode ser publicado em serviços de hospedagem compatíveis com sites estáticos.
 
-Uma das possibilidades é o GitHub Pages.
+Uma das opções é o GitHub Pages. Também podem ser utilizados outros serviços que aceitem arquivos HTML, CSS e JavaScript.
 
-Para publicar, é necessário disponibilizar os arquivos do projeto em um repositório e configurar a hospedagem para utilizar o arquivo "index.html" como página inicial.
+Para publicar:
 
-O domínio e a hospedagem podem ser configurados separadamente, conforme a necessidade da empresa.
+1. Organize os arquivos do projeto.
+2. Envie os arquivos para o serviço de hospedagem escolhido.
+3. Certifique-se de que "index.html" esteja no diretório principal de publicação.
+4. Configure a hospedagem conforme as instruções do provedor.
+5. Caso utilize domínio próprio, configure o domínio e o DNS conforme as orientações do serviço.
+
+O domínio e a hospedagem são serviços separados e podem envolver custos próprios.
 
 10. Limitações do modelo
 
-O Site Essencial foi desenvolvido para funcionar como um site institucional simples.
+O Site Essencial foi desenvolvido para funcionar como um site institucional simples e estático.
 
-Não inclui:
+O modelo não inclui:
 
 - Sistema de login ou cadastro de usuários.
 - Painel administrativo.
@@ -157,15 +190,21 @@ Não inclui:
 - Loja virtual.
 - Processamento de pagamentos.
 - Blog ou sistema de gerenciamento de conteúdo.
-- Upload dinâmico de imagens pelo visitante.
+- Upload dinâmico de imagens pelos visitantes.
+- Armazenamento de mensagens enviadas pelo formulário.
 
-As alterações de conteúdo são realizadas diretamente nos arquivos do projeto.
+As alterações de conteúdo são realizadas diretamente nos arquivos do projeto, principalmente no "config.js".
 
 11. Entrega do projeto
 
-O projeto pode ser entregue com todos os arquivos-fonte, permitindo que o cliente tenha acesso à estrutura e possa realizar futuras personalizações.
+O projeto pode ser entregue ao cliente com os arquivos-fonte, permitindo acesso à estrutura do site e a possibilidade de realizar futuras alterações.
 
-A documentação de personalização e o guia de publicação complementam este README, apresentando orientações práticas para modificar e disponibilizar o site.
+A documentação complementar inclui:
+
+- Guia de Personalização: orientações para modificar as informações, cores, serviços, diferenciais e imagens.
+- Guia de Publicação: orientações para organizar os arquivos e publicar o site em um serviço de hospedagem.
+
+O cliente deve manter uma cópia de segurança dos arquivos e verificar as alterações antes de publicar uma nova versão.
 
 ---
 
