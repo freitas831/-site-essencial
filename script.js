@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =================================
@@ -205,12 +204,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const listaGaleria = obter("lista-galeria");
   const secaoGaleria = obter("galeria");
 
+  const linksGaleria = document.querySelectorAll(
+    'a[href="#galeria"]'
+  );
+
+  // Oculta todos os links da galeria inicialmente.
+  linksGaleria.forEach((link) => {
+    link.hidden = true;
+  });
+
+  const atualizarVisibilidadeGaleria = () => {
+
+    if (!listaGaleria || !secaoGaleria) {
+      return;
+    }
+
+    const possuiImagens = listaGaleria.children.length > 0;
+
+    secaoGaleria.hidden = !possuiImagens;
+
+    linksGaleria.forEach((link) => {
+      link.hidden = !possuiImagens;
+    });
+  };
+
   if (listaGaleria && secaoGaleria) {
 
     listaGaleria.replaceChildren();
 
     // Oculta a galeria inicialmente.
-    secaoGaleria.hidden = true;
+    atualizarVisibilidadeGaleria();
 
     const imagens = Array.isArray(CONFIG.galeria)
       ? CONFIG.galeria
@@ -277,9 +300,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         figura.remove();
 
-        if (listaGaleria.children.length === 0) {
-          secaoGaleria.hidden = true;
-        }
+        // Atualiza a seção e os links após a falha.
+        atualizarVisibilidadeGaleria();
       });
 
       figura.appendChild(imagem);
@@ -299,10 +321,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     listaGaleria.appendChild(fragmentoGaleria);
 
-    // Exibe a seção somente quando existem imagens cadastradas.
-    if (listaGaleria.children.length > 0) {
-      secaoGaleria.hidden = false;
-    }
+    // Exibe a seção e os links somente quando existem cartões.
+    atualizarVisibilidadeGaleria();
 
   } else {
     console.warn(
