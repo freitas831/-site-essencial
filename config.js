@@ -1,4 +1,3 @@
-
 const CONFIG = {
 
   // IDENTIDADE DA EMPRESA
