@@ -88,7 +88,18 @@ const CONFIG = {
   //   legenda: "Nosso espaço"
   // }
 
-  galeria: [],
+  galeria: [
+  {
+    arquivo: "imagens/Design sem nome_20261229_001227_0000.jpg",
+    alt: "Ambiente interno da barbearia",
+    legenda: "Nosso ambiente"
+  },
+  {
+    arquivo: "imagens/Design sem nome_20261229_001439_0000.jpg",
+    alt: "Serviço de corte masculino",
+    legenda: "Corte masculino"
+  }
+],
 
   // SOBRE A EMPRESA
   sobre: "Trabalhamos com dedicação, qualidade e compromisso para atender você. Nossa missão é oferecer um atendimento responsável e soluções que atendam às necessidades dos nossos clientes.",
