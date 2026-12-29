@@ -95,7 +95,7 @@ const CONFIG = {
     legenda: "Nosso ambiente"
   },
   {
-    arquivo: "imagens/Design sem nome_20261229_001439_0000.jpg",
+    arquivo: arquivo: "imagens/imagem-inexistente.jpg",
     alt: "Serviço de corte masculino",
     legenda: "Corte masculino"
   }
