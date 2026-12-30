@@ -1,3 +1,4 @@
+
 const CONFIG = {
 
   // IDENTIDADE DA EMPRESA
@@ -85,7 +86,7 @@ const CONFIG = {
       legenda: "Nosso ambiente"
     },
     {
-      arquivo: "imagens/imagem-inexistente.jpg",
+      arquivo: "imagens/Design sem nome_20261229_001439_0000.jpg",
       alt: "Serviço de corte masculino",
       legenda: "Corte masculino"
     }
